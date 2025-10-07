@@ -1,0 +1,1 @@
+An interactive blackjack simulator designed to teach players optimal basic strategy through hands-on practice. This training tool helps users learn mathematically correct decisions for every possible hand scenario, maximizing their odds against the house. Perfect for beginners looking to master fundamental blackjack strategy before hitting the casino floor.
