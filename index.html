@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack Basic Strategy Trainer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1>Blackjack Basic Strategy Trainer</h1>
+            <div class="game-controls">
+                <div class="mode-toggle">
+                    <button id="trainingModeBtn" class="mode-btn active">Training Mode</button>
+                    <button id="normalModeBtn" class="mode-btn">Normal Play</button>
+                </div>
+                <div class="bank-info">
+                    <span>Bank: $<span id="bankAmount">1000</span></span>
+                    <button id="resetBankBtn" class="reset-btn">Reset Bank</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="game-area">
+            <!-- Casino Table -->
+            <div class="casino-table">
+                <!-- Table Rules Banner -->
+                <div class="rules-banner">
+                    <div class="rule-line blackjack-rule">BLACKJACK PAYS 3 TO 2</div>
+                    <div class="rule-line dealer-rule">DEALER MUST STAND ON 17 AND MUST DRAW TO 16</div>
+                    <div class="rule-line insurance-rule">★ INSURANCE PAYS 2 TO 1 ★</div>
+                </div>
+
+                <!-- Dealer Cards Area -->
+                <div class="dealer-area">
+                    <div class="area-label">DEALER</div>
+                    <div class="hand-info">
+                        <span>Hand Value: <span id="dealerHandValue">0</span></span>
+                        <span id="dealerStatus" class="status"></span>
+                    </div>
+                    <div id="dealerCards" class="cards-container"></div>
+                </div>
+
+                <!-- Player Cards Area -->
+                <div class="player-area">
+                    <div class="area-label">PLAYER</div>
+                    <div class="hand-info">
+                        <span>Hand Value: <span id="playerHandValue">0</span></span>
+                        <span id="playerStatus" class="status"></span>
+                    </div>
+                    <div id="playerCards" class="cards-container"></div>
+                </div>
+            </div>
+
+            <!-- Betting Section -->
+            <div class="betting-section">
+                <div class="bet-controls">
+                    <label for="betAmount">Bet Amount: $</label>
+                    <input type="number" id="betAmount" min="1" max="1000" value="10">
+                    <div class="chip-buttons">
+                        <button class="chip-btn" data-amount="5">$5</button>
+                        <button class="chip-btn" data-amount="10">$10</button>
+                        <button class="chip-btn" data-amount="25">$25</button>
+                        <button class="chip-btn" data-amount="50">$50</button>
+                        <button class="chip-btn" data-amount="100">$100</button>
+                    </div>
+                </div>
+                <div class="current-bet">
+                    Current Bet: $<span id="currentBet">0</span>
+                </div>
+            </div>
+
+            <!-- Game Actions -->
+            <div class="game-actions">
+                <button id="dealBtn" class="action-btn primary">Deal Cards</button>
+                <button id="hitBtn" class="action-btn" disabled>Hit</button>
+                <button id="standBtn" class="action-btn" disabled>Stand</button>
+                <button id="doubleBtn" class="action-btn" disabled>Double Down</button>
+                <button id="splitBtn" class="action-btn" disabled>Split</button>
+            </div>
+
+            <!-- Training Feedback -->
+            <div id="trainingFeedback" class="training-feedback hidden">
+                <div class="feedback-content">
+                    <h3 id="feedbackTitle"></h3>
+                    <p id="feedbackMessage"></p>
+                    <div class="basic-strategy-info">
+                        <strong>Basic Strategy Says:</strong> <span id="basicStrategyAdvice"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Log -->
+            <div class="game-log">
+                <h3>Game Log</h3>
+                <div id="logMessages" class="log-messages"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
